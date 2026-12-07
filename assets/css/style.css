@@ -104,7 +104,8 @@ p { margin: 0; }
 }
 .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px rgba(123, 77, 255, .15); }
 .hero-title {
-  margin-top: 26px; font-size: clamp(56px, 9vw, 104px); font-weight: 700; letter-spacing: -.045em; line-height: 1;
+  margin: 24px auto 0; max-width: 980px;
+  font-size: clamp(30px, 4.1vw, 50px); font-weight: 700; letter-spacing: -.035em; line-height: 1.14;
   background: linear-gradient(180deg, #1b1630 30%, #5b2ee6 130%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -247,6 +248,9 @@ th.sorted::after { content: "↓"; opacity: 1; }
 /* ── Design ───────────────────────────────────────── */
 .arch-card { margin-bottom: 22px; overflow: hidden; }
 .arch-card img { display: block; width: 100%; height: auto; padding: 18px 20px; }
+.arch-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px 0; flex-wrap: wrap; }
+.arch-head .tabs { margin-bottom: 0; }
+.arch-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .feat { padding: 26px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; transition: .2s; }

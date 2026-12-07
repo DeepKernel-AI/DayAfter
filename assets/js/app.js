@@ -1,4 +1,4 @@
-/* DayAfter website interactions */
+/* DeepKernel Lab technical report interactions */
 (function () {
   const C = window.SITE_CONFIG;
   const $ = (s, r = document) => r.querySelector(s);
@@ -13,12 +13,13 @@
   $$("[data-link]").forEach((a) => {
     const k = a.dataset.link;
     if (k === "github") a.href = C.githubUrl;
-    if (k === "email") { a.href = mailto; a.title = "Email the DayAfter team"; }
+    if (k === "hf") a.href = C.hfUrl;
+    if (k === "email") { a.href = mailto; a.title = "Email DeepKernel Lab"; }
     if (k === "paper") {
       if (C.paperUrl) { a.href = C.paperUrl; a.target = "_blank"; a.rel = "noopener"; }
       else {
         a.href = "#"; a.classList.add("is-soon");
-        a.addEventListener("click", (e) => { e.preventDefault(); toast("The technical report will be available soon."); });
+        a.addEventListener("click", (e) => { e.preventDefault(); toast("Technical report PDF coming soon."); });
       }
     }
   });
@@ -37,7 +38,7 @@
     el.addEventListener("mouseleave", hideTip);
   };
 
-  /* ── Leaderboard ── */
+  /* ── Frontier evaluation table ── */
   const RKEYS = ["docseal", "granary", "skyledger", "tidewater"];
   const heat = (v) => {
     const a = 0.08 + v * 0.62;
@@ -59,14 +60,15 @@
       const p = (v) => v == null ? `<span class="num zero">—</span>` : `<span class="num ${v === 0 ? "zero" : "best"}">${v.toFixed(1)}%</span>`;
       return `<tr>
         <td><span class="rank ${i === 0 ? "top" : ""}">${i + 1}</span></td>
-        <td class="model">${r.model}</td>
+        <td class="model" data-mtip="<b>${r.model}</b><br>Unsolved median: ${r.medianUnsolvedSteps.toLocaleString()} steps · ${r.medianUnsolvedTokens} tokens (${r.cacheRate} cache)">${r.model}</td>
         <td><span class="num">${r.trials}</span> <span class="muted" style="font-size:12px">(k=${r.k})</span></td>
-        <td><div class="bar-cell"><div class="bar"><i style="width:${(r.subgoalReach / 100) * 100}%"></i></div><span class="num ${r.subgoalReach === maxSR ? "best" : ""}">${r.subgoalReach.toFixed(1)}%</span></div></td>
+        <td><div class="bar-cell"><div class="bar"><i style="width:${r.subgoalReach}%"></i></div><span class="num ${r.subgoalReach === maxSR ? "best" : ""}">${r.subgoalReach.toFixed(1)}%</span></div></td>
         <td>${p(r.pass1)}</td>
         <td>${p(r.pass3)}</td>
         ${cells}
       </tr>`;
     }).join("");
+    $$("#lb-body .model").forEach((el) => bindTip(el, el.dataset.mtip));
     $$("#lb-body .heat").forEach((el) => {
       const [k, m, s, pk] = el.dataset.tip.split("|");
       bindTip(el, `<b>${m}</b><br>${k}: mean score ${s}<br>full solves ${pk}`);
@@ -88,14 +90,14 @@
     </div>`;
   }).join("");
 
-  /* ── Timeline ── */
+  /* ── Timeline (all 8 models) ── */
   const TL = window.TIMELINE_DATA;
   const tlColors = ["#ece9f3", "#d6cbff", "#a891ff", "#6c3ff0", "#2f9e6e"];
   function renderTL(key) {
     const R = TL.find((x) => x.key === key);
     const pct = (t) => (t / 480) * 100;
     const rows = R.rows.map((r) => {
-      let segs = "", prev = 0;
+      let segs = "";
       const pts = [0, ...r.hits.map((h) => h.t), r.end];
       for (let i = 0; i < pts.length - 1; i++) {
         const a = pts[i], b = pts[i + 1];
@@ -103,7 +105,6 @@
         const lvl = Math.min(i, 4);
         const col = (i === 4 || (r.solved && i === r.hits.length)) ? tlColors[4] : tlColors[lvl];
         segs += `<div class="tl-seg" style="left:${pct(a)}%;width:${pct(b - a)}%;background:${col}"></div>`;
-        prev = b;
       }
       const end = r.early ? `<div class="tl-end" style="left:calc(${pct(r.end)}% - 1px)"></div>` : "";
       const hitTxt = r.hits.length ? r.hits.map((h) => `${h.m} at ${h.t.toFixed(1)} min (step ${h.s})`).join("<br>") : "no subgoal verified";
@@ -115,7 +116,6 @@
     }).join("");
     $("#timeline").innerHTML = rows +
       `<div class="tl-axis"><div></div><div class="tl-ticks">${[0, 2, 4, 6, 8].map((h) => `<span style="left:${h * 12.5}%">${h} h</span>`).join("")}</div><div></div></div>`;
-    // 1h marker overlay
     $$("#timeline .tl-track").forEach((t) => {
       const m = document.createElement("div"); m.className = "tl-hour"; m.style.left = pct(60) + "%"; t.appendChild(m);
       bindTip(t, t.dataset.tip);
@@ -136,6 +136,26 @@
       <div class="ds-track"><i style="width:${(d.pct / maxPct) * 100}%;background:${d.solved ? "var(--ok)" : tlColors[Math.max(i, 1)]}"></i></div>
       <div class="ds-val">${d.pct.toFixed(1)}% <small>(${d.n})</small></div>
     </div>`).join("");
+
+  /* ── Trajectory anatomy figure switcher ── */
+  const CF = window.CASE_FIGURES;
+  if (CF && $("#case-tabs")) {
+    const renderCase = (key) => {
+      const f = CF.find((x) => x.key === key) || CF[0];
+      const img = $("#case-img");
+      img.src = f.src;
+      img.alt = f.alt;
+      $("#case-cap").innerHTML = f.caption;
+    };
+    $("#case-tabs").innerHTML = CF.map((f, i) =>
+      `<button class="tab ${i === 0 ? "on" : ""}" data-k="${f.key}" role="tab">${f.tab}</button>`
+    ).join("");
+    $$("#case-tabs .tab").forEach((b) => b.addEventListener("click", () => {
+      $$("#case-tabs .tab").forEach((x) => x.classList.toggle("on", x === b));
+      renderCase(b.dataset.k);
+    }));
+    renderCase(CF[0].key);
+  }
 
   /* ── Ranges ── */
   const best = (k) => {
@@ -193,5 +213,5 @@
 
   /* ── Reveal on scroll ── */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  $$(".sec-head, .finding, .feat, .range, .table-card, .crs-band, .start-grid > .card, .cite").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  $$(".sec-head, .finding, .feat, .range, .table-card, .arch-card, .crs-band, .start-grid > .card, .cite").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 })();

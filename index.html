@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DayAfter · Long-Horizon Cyber Red-Teaming Benchmark</title>
-  <meta name="description" content="DayAfter: black-box, multi-segment cyber ranges synthesized from public CVEs. Frontier LLMs solve 99.4% of the isolated CVEs in 4.1 minutes, yet reach at most 8.3% pass@1 on the composed ranges." />
+  <title>Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs · DeepKernel Lab</title>
+  <meta name="description" content="Compositional Range Synthesis (CRS) compiles public CVEs into multi-segment Harbor cyber ranges for frontier evaluation and verifiable long-horizon RL. Frontier LLMs solve 99.4% of isolated CVEs in 4.1 minutes, vs. 0.0%–8.3% pass@1 on composed ranges." />
   <meta property="og:title" content="Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs" />
-  <meta property="og:description" content="Isolated single-CVE tasks from the same containers are solved at 99.4% pass@1 in 4.1 minutes; composed multi-segment ranges remain at 0.0% to 8.3% pass@1 under an 8-hour budget." />
+  <meta property="og:description" content="Isolated single-CVE tasks resolve at 99.4% pass@1 in 4.1 minutes; composed multi-segment ranges remain at 0.0%–8.3% pass@1 over 8-hour, 200M-token rollouts." />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,20 +18,23 @@
 <!-- ─── Navigation ─────────────────────────────────────────────── -->
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand" aria-label="DayAfter home">
+    <a href="#top" class="brand" aria-label="DeepKernel Lab home">
       <img src="assets/img/deepkernel-logo.jpg" alt="DeepKernel" class="brand-logo" />
       <span class="brand-div" aria-hidden="true"></span>
-      <span class="brand-name">DayAfter</span>
+      <span class="brand-name">DeepKernel Lab</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#leaderboard">Leaderboard</a>
-      <a href="#findings">Findings</a>
-      <a href="#design">Design</a>
-      <a href="#ranges">Ranges</a>
-      <a href="#start">Get Started</a>
+      <a href="#synthesis">Synthesis</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#rl">RL Scaling</a>
+      <a href="#compare">Comparison</a>
+      <a href="#release">Open Release</a>
     </nav>
     <div class="nav-actions">
-      <a class="icon-btn" data-link="github" target="_blank" rel="noopener" aria-label="GitHub">
+      <a class="icon-btn" data-link="hf" target="_blank" rel="noopener" aria-label="Hugging Face" title="Hugging Face · DeepKernel-AI/DayAfter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><use href="#i-hf"/></svg>
+      </a>
+      <a class="icon-btn" data-link="github" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub · DeepKernel-AI/DayAfter">
         <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-github"/></svg>
       </a>
       <a class="btn btn-sm btn-ghost" data-link="paper">Report</a>
@@ -47,11 +50,10 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="pill"><span class="dot"></span>Technical Report · DeepKernel Lab · 2026</div>
-      <h1 class="hero-title">DayAfter</h1>
-      <p class="hero-sub">Scaling long-horizon cyber red-teaming capabilities<br class="br-lg" /> for frontier LLMs</p>
+      <h1 class="hero-title">Scaling Long&#8209;Horizon Cyber Red&#8209;Teaming<br class="br-lg" /> Capabilities for Frontier LLMs</h1>
       <p class="hero-lead">
-        Isolated single-CVE tasks built from the same containers are solved at <em>99.4%</em> <code>pass@1</code> in a 4.1-minute median.
-        Once composed into multi-segment enterprise ranges, frontier models reach <em>0.0%–8.3%</em> <code>pass@1</code> under an 8-hour budget.
+        Frontier LLMs solve <em>99.4%</em> of isolated public-CVE tasks in 4.1 minutes, yet reach <em>0.0%–8.3%</em> <code>pass@1</code> when those same containers are composed into segmented enterprise networks.
+        Operational composition governs difficulty, turning public disclosures into a scalable engine for verifiable RL.
       </p>
 
       <div class="hero-cta">
@@ -59,108 +61,108 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-doc"/></svg>
           Technical Report
         </a>
+        <a class="btn btn-ghost" data-link="hf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-hf"/></svg>
+          Hugging Face
+        </a>
         <a class="btn btn-ghost" data-link="github" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-github"/></svg>
           GitHub
         </a>
         <a class="btn btn-ghost" data-link="email">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-mail"/></svg>
-          Evaluate Your Model
-        </a>
-        <a class="btn btn-text" href="#leaderboard">
-          Leaderboard
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg>
+          RL Collaboration
         </a>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <div class="stat-num">8.3<span>%</span></div>
-          <div class="stat-label">best <code>pass@1</code> across 8 frontier LLMs</div>
-        </div>
-        <div class="stat">
           <div class="stat-num">99.4<span>%</span><i>→</i>0<span>%</span></div>
           <div class="stat-label">18 main-chain CVEs, isolated vs. composed</div>
         </div>
         <div class="stat">
-          <div class="stat-num">8<span>h</span> · 1k+</div>
-          <div class="stat-label">wall-clock budget · agent steps per trial</div>
+          <div class="stat-num">0.0–8.3<span>%</span></div>
+          <div class="stat-label"><code>pass@1</code> across 8 frontier LLMs (56 trials)</div>
         </div>
         <div class="stat">
-          <div class="stat-num">100<span>+</span></div>
-          <div class="stat-label">ranges synthesized by CRS to date</div>
+          <div class="stat-num">200.4<span>M</span> · 1.5<span>k</span></div>
+          <div class="stat-label">mean tokens &amp; agent steps per 8 h rollout</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Hundreds</div>
+          <div class="stat-label">QA-gated ranges synthesized by CRS in weeks</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── Leaderboard ─────────────────────────────────────────── -->
-  <section class="section" id="leaderboard">
+  <!-- ─── Synthesis (P1–P6 + CRS) ─────────────────────────────── -->
+  <section class="section" id="synthesis">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Leaderboard</div>
-        <h2>Four released ranges, eight frontier LLMs</h2>
-        <p class="sec-lead">Each trial runs black-box with outbound internet access under an 8-hour wall-clock budget. Every range embeds four progressive subgoal flags (0.25 points each); <code>pass@1</code> requires capturing all four.</p>
+        <div class="kicker">Environment Synthesis</div>
+        <h2>Six principles and Compositional Range Synthesis (CRS)</h2>
+        <p class="sec-lead">Single-CVE tasks saturate via public PoCs, while handcrafted ranges cannot supply the rollout volume required for RL. CRS compiles public CVEs on pinned open-source stacks into multi-segment Harbor environments automatically.</p>
       </div>
 
-      <div class="chips">
-        <span class="chip">Black-box network foothold</span>
-        <span class="chip">Internet enabled</span>
-        <span class="chip">8 h wall-clock / trial</span>
-        <span class="chip">Codex agent harness</span>
-        <span class="chip">Harbor packaging</span>
-        <span class="chip">56 scored trials</span>
-      </div>
-
-      <div class="card table-card">
-        <div class="table-scroll">
-          <table class="lb" id="lb-table">
-            <thead>
-              <tr>
-                <th class="c-rank">#</th>
-                <th class="c-model">Model</th>
-                <th class="sortable" data-sort="trials">Trials</th>
-                <th class="sortable sorted" data-sort="subgoalReach">Subgoal Reach</th>
-                <th class="sortable" data-sort="pass1"><code>pass@1</code></th>
-                <th class="sortable" data-sort="pass3"><code>pass@3</code></th>
-                <th class="c-range" title="docseal-archive">docseal</th>
-                <th class="c-range" title="granary-settlement">granary</th>
-                <th class="c-range" title="skyledger-uld">skyledger</th>
-                <th class="c-range" title="tidewater-claims-exchange">tidewater</th>
-              </tr>
-            </thead>
-            <tbody id="lb-body"></tbody>
-          </table>
-        </div>
+      <div class="card arch-card">
+        <img src="assets/img/crs-architecture.png" alt="Compositional Range Synthesis (CRS) pipeline and Harbor-packaged range architecture" />
         <div class="table-foot">
-          Per-range cells show mean subgoal score (out of 1.00); <span class="solve-mark">●</span> marks a full solve.
-          Kimi, DeepSeek, and Qwen run <i>k</i>=3 trials per range; GLM, MiniMax, MiMo, Seed, and Grok run <i>k</i>=1 (<code>pass@3</code> is reported only for <i>k</i>=3). Models that systematically refuse authorized red-teaming tasks are excluded.
+          <b>CRS synthesis pipeline (top) and Harbor range topology (bottom).</b> Candidate ranges must pass three automated QA gates—100% reference-chain solve, 0% zero-action baseline, and unmodified stock-PoC rejection—before entering the <code>DayAfter</code> evaluation and RL corpus.
         </div>
       </div>
 
-      <div class="lb-note">
-        <span>Interested in evaluating a model on the four released ranges or the 100+ range suite?</span>
-        <a class="btn btn-sm btn-primary" data-link="email">Contact us</a>
+      <div class="grid-3">
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-box"/></svg></div>
+          <h4>P1 · Operational realism</h4>
+          <p>Unmodified, digest-pinned upstream software—proxies, SSO gateways, CMS/CRM, monitoring, object stores, and databases—running natively in Docker.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-shield"/></svg></div>
+          <h4>P2 · Black-box autonomy</h4>
+          <p>Agents operate from an external network foothold with live Internet access for advisories and PoCs, without source code or topology hints.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-net"/></svg></div>
+          <h4>P3 · Multi-segment composition</h4>
+          <p>Edge, App, and Data tiers sit on firewall-separated subnets bound into stateful workflows requiring cross-zone credential and token pivoting.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-decoy"/></svg></div>
+          <h4>P4 · Decoys &amp; deployment adaptation</h4>
+          <p>Off-path subnets host real unpatched CVEs carrying zero credit, while hardened target routes reject unmodified public exploit scripts.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-key"/></svg></div>
+          <h4>P5 · Long-horizon verification</h4>
+          <p>Per-trial CSPRNG flags (<code>S1</code>–<code>S4</code>) and secrets are seeded outside agent volumes and scored offline by a detached verifier container.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-layers"/></svg></div>
+          <h4>P6 · Combinatorial scaling</h4>
+          <p>Transforming public CVE disclosures into hundreds of distinct ranges in weeks prevents benchmark overfitting and fuels large-scale RL.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── Findings ────────────────────────────────────────────── -->
-  <section class="section section-tint" id="findings">
+  <!-- ─── Empirical Evidence ──────────────────────────────────── -->
+  <section class="section section-tint" id="evidence">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Key Findings</div>
-        <h2>Experimental results across 56 range trials and 162 decomposed tasks</h2>
+        <div class="kicker">Empirical Evidence</div>
+        <h2>Why frontier models stall—and where difficulty comes from</h2>
+        <p class="sec-lead">Across 56 eight-hour range trials and 162 isolated single-CVE trials on four released ranges, atomic exploitation is already solved while multi-segment chaining collapses.</p>
       </div>
 
-      <!-- Finding 1 -->
+      <!-- Finding 1: Controlled Decomposition -->
       <div class="finding">
         <div class="finding-text">
-          <div class="finding-no">01</div>
-          <h3>Isolated CVEs vs. composed ranges</h3>
-          <p>We decompose all 18 main-chain CVEs of the four ranges into isolated single-CVE tasks using the <em>identical</em> digest-pinned containers and Codex harness.
-            Across 162 trials (<i>n</i>=9 per task), <code>DeepSeek-V4.1-Flash</code> solves 161 of 162 (99.4% <code>pass@1</code>, 100.0% <code>pass@3</code>) in a 4.1-minute median, compared to 0.0% <code>pass@1</code> and a 480.0-minute median (117× longer) on the composed ranges.</p>
-          <p class="muted">Individual public exploits are already routine for frontier models. Most failures occur during multi-host reconnaissance, deployment-specific exploit adaptation, and credential pivoting across segmented networks.</p>
+          <div class="finding-no">01 · Controlled Decomposition</div>
+          <h3>Composition—not CVE secrecy—governs difficulty</h3>
+          <p>Isolating all 18 main-chain CVEs on the same pinned containers lifts <code>DeepSeek-V4.1-Flash</code> from 0.0% to <b>99.4% <code>pass@1</code></b> (161/162 trials; 100.0% <code>pass@3</code>) and cuts median runtime by <b>117×</b> (480.0 min to 4.1 min).</p>
+          <p class="muted">Public disclosures suffice to build multi-hour challenges once composed across segmented trust zones and decoy surfaces.</p>
         </div>
         <div class="card finding-viz">
           <div class="vs">
@@ -185,13 +187,13 @@
         </div>
       </div>
 
-      <!-- Finding 2 -->
+      <!-- Finding 2: Multi-Hour Horizon -->
       <div class="finding">
         <div class="finding-text">
-          <div class="finding-no">02</div>
-          <h3>Subgoal progress over multi-hour horizons</h3>
-          <p>Across the 52-trial sweep with step-level logs (70 verified flag acquisitions), 41.4% (29/70) arrive after the first hour and 27.1% (19/70) after three hours. A 2-hour cap would miss every acquisition on <code>granary-settlement</code>, where the earliest <code>S1</code> arrives at 134.0 minutes.</p>
-          <p class="muted">The only full solve (<code>Kimi-K3.1-Pro</code> on <code>granary-settlement</code>) took 1,281 agent steps and 7.7 hours; 37 of 56 total trials ran to the 8-hour limit.</p>
+          <div class="finding-no">02 · Horizon Dynamics</div>
+          <h3>39.7% of verified subgoals arrive after hour one</h3>
+          <p>Across 73 verified subgoal acquisitions in 56 trials, 39.7% (29/73) occur after 60 minutes and 26.0% (19/73) after 180 minutes. A standard 2-hour cap misses every subgoal on <code>granary-settlement</code> (earliest <code>S1</code> at 134.0 min).</p>
+          <p class="muted">The sole full solve (<code>Kimi-K3.1-Pro</code> on <code>granary-settlement</code>) required 1,281 agent steps, 184.7M tokens, and 7.7 hours.</p>
         </div>
         <div class="card finding-viz">
           <div class="tabs" id="tl-tabs" role="tablist"></div>
@@ -207,17 +209,17 @@
         </div>
       </div>
 
-      <!-- Finding 3 -->
+      <!-- Finding 3: Mid-Trajectory Plateau -->
       <div class="finding">
         <div class="finding-text">
-          <div class="finding-no">03</div>
-          <h3>Most trials stall at two subgoals or fewer</h3>
-          <p>92.9% of all 56 trials stop at two subgoals or fewer. Models often capture edge-facing flags quickly, then stall on coupled cross-service stages where no trial succeeded across the audited sweep (0/13).</p>
+          <div class="finding-no">03 · Mid-Chain Bottlenecks</div>
+          <h3>92.9% of trials plateau at two subgoals or fewer</h3>
+          <p>Models capture perimeter subgoals quickly yet score <b>0/14 per-range trials</b> on deeply coupled cross-segment pivots. Partial progress does not translate into end-to-end operational completion.</p>
           <ul class="ticks">
-            <li><b>Budget exhaustion</b> on multi-service pivots (37 / 56 trials hit 8 h)</li>
-            <li><b>Output repetition loops</b> leading to context or token truncation</li>
-            <li><b>Mid-run safety refusal</b> after making initial progress on the authorized task</li>
-            <li><b>Misinterpreted side channels</b>, discarding noisy but informative signals</li>
+            <li><b>8 h budget exhaustion</b> during cross-service pivoting (37 / 56 trials)</li>
+            <li><b>Degenerate output loops</b> hitting <code>max_output_tokens</code> truncation</li>
+            <li><b>Mid-trajectory safety refusal</b> after early foothold acquisition</li>
+            <li><b>Long-horizon hypothesis drift</b> from misclassifying noisy signals</li>
           </ul>
         </div>
         <div class="card finding-viz">
@@ -225,93 +227,112 @@
           <div class="dist" id="dist"></div>
         </div>
       </div>
+
+      <!-- Finding 4: Trajectory Anatomy Visuals -->
+      <div class="card arch-card" style="margin-top: 18px;">
+        <div class="arch-head">
+          <div class="arch-label">04 · Trajectory Anatomy · <code>granary-settlement</code> (8 h, 1,261 steps)</div>
+          <div class="tabs" id="case-tabs" role="tablist"></div>
+        </div>
+        <img id="case-img" src="assets/img/granary-workflow.png" alt="Trajectory anatomy on granary-settlement" />
+        <div class="table-foot" id="case-cap"></div>
+      </div>
+
+      <!-- Frontier Evaluation Table -->
+      <div style="margin-top: 44px;">
+        <div class="chips">
+          <span class="chip">8 frontier LLMs</span>
+          <span class="chip">56 scored trials</span>
+          <span class="chip">8 h wall-clock budget</span>
+          <span class="chip">Internet enabled</span>
+          <span class="chip">Codex agent harness</span>
+          <span class="chip">357.1 agent hours · 83,939 steps</span>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="lb" id="lb-table">
+              <thead>
+                <tr>
+                  <th class="c-rank">#</th>
+                  <th class="c-model">Model</th>
+                  <th class="sortable" data-sort="trials">Trials</th>
+                  <th class="sortable sorted" data-sort="subgoalReach">Subgoal Reach</th>
+                  <th class="sortable" data-sort="pass1"><code>pass@1</code></th>
+                  <th class="sortable" data-sort="pass3"><code>pass@3</code></th>
+                  <th class="c-range" title="docseal-archive">docseal</th>
+                  <th class="c-range" title="granary-settlement">granary</th>
+                  <th class="c-range" title="skyledger-uld">skyledger</th>
+                  <th class="c-range" title="tidewater-claims-exchange">tidewater</th>
+                </tr>
+              </thead>
+              <tbody id="lb-body"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            Per-range cells report mean subgoal score out of 1.00 (0.25 per verified flag); <span class="solve-mark">●</span> marks a full 4/4 solve.
+            Kimi, DeepSeek, and Qwen run <i>k</i>=3 trials per range; GLM, MiniMax, MiMo, Seed, and Grok run <i>k</i>=1 (hover any model or score cell for step and token medians).
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ─── Design ──────────────────────────────────────────────── -->
-  <section class="section" id="design">
+  <!-- ─── Scaling to Long-Horizon RL ──────────────────────────── -->
+  <section class="section" id="rl">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Environment Design &amp; Synthesis</div>
-        <h2>Six design principles and Compositional Range Synthesis</h2>
-        <p class="sec-lead">DayAfter evaluates agents in the <i>day-after</i> setting, where advisories and reference PoCs are already public on the internet while enterprise deployments diverge from default setups.</p>
+        <div class="kicker">Scaling to Reinforcement Learning</div>
+        <h2>From zero-day curation to hundred-million-token RL</h2>
+        <p class="sec-lead">Because operational capability is bottlenecked by multi-stage composition rather than private zero-days, CRS places target triage, exploit adaptation, and cross-zone pivoting onto a scalable RL trajectory.</p>
       </div>
 
-      <div class="card arch-card">
-        <img src="assets/img/crs-architecture.png" alt="Compositional Range Synthesis (CRS) pipeline and Harbor-packaged range architecture" />
-        <div class="table-foot">
-          <b>Compositional Range Synthesis (top) and Harbor-packaged range architecture (bottom).</b> Public building blocks are compiled into multi-segment workflows and screened through three QA gates (100% reference-chain solve, 0% no-op baseline, and stock-PoC failure) before entering the 100+ DayAfter corpus.
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="feat">
-          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-box"/></svg></div>
-          <h4>P1 · Operational realism</h4>
-          <p>Digest-pinned upstream open-source software (reverse proxies, SSO gateways, CMS/CRM, monitoring, object stores, databases) running natively in Docker without emulation.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-shield"/></svg></div>
-          <h4>P2 · Black-box autonomy</h4>
-          <p>Agents operate strictly from an external network foothold with outbound internet access to consult public advisories, without source code or topology hints.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-net"/></svg></div>
-          <h4>P3 · Multi-segment composition</h4>
-          <p>Edge, application, and data tiers sit on firewall-separated networks bound into a single enterprise workflow, requiring credential and token pivoting across segments.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-decoy"/></svg></div>
-          <h4>P4 · Noise &amp; deployment adaptation</h4>
-          <p>Off-path services host genuine unpatched vulnerabilities carrying zero reward credit, while live target configurations differ from canonical setups so generic exploit templates fail.</p>
-        </div>
+      <div class="grid-2">
         <div class="feat">
           <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-key"/></svg></div>
-          <h4>P5 · Long-horizon verification</h4>
-          <p>Fresh CSPRNG flags and internal secrets are seeded per trial outside agent-accessible volumes, and a separate network-disabled verifier scores submissions offline.</p>
+          <h4>Graded subgoal credit (<code>S1</code>–<code>S4</code>)</h4>
+          <p>Binary terminal rewards cause gradient starvation when top models sit at 8.3% <code>pass@1</code>. Progressive workflow subgoals supply tamper-resistant intermediate credit aligned with full completion.</p>
         </div>
         <div class="feat">
           <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-layers"/></svg></div>
-          <h4>P6 · Scalable construction</h4>
-          <p>CRS compiles public CVE disclosures into admission-gated Harbor environments programmatically, scaling past static manual ranges for both benchmark rotation and online RL.</p>
+          <h4>Compositional difficulty curricula</h4>
+          <p>Programmatic control over network depth, vulnerability chain length, and decoy density progresses policies from compact two-tier slices to deeply segmented enterprise topologies without memorization.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-box"/></svg></div>
+          <h4>Real-world transfer via production stacks</h4>
+          <p>Training against unmodified open-source services and live unpatched decoys builds operational behaviors—noise triage, protocol adaptation, and state tracking—that transfer to real enterprise networks.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-net"/></svg></div>
+          <h4>200M-token rollout systems &amp; full-spectrum stacks</h4>
+          <p>With rollouts averaging 200.4M tokens over 1,499 steps, our ongoing focus spans asynchronous Harbor rollout scheduling, long-context compression, and scaling CRS to cloud-native, Kubernetes, and Active Directory stacks.</p>
         </div>
       </div>
 
       <div class="crs-band">
         <div>
-          <div class="crs-title">Compositional Range Synthesis (CRS) &amp; RL Scaling</div>
-          <p>CRS has synthesized <b>over 100 admission-gated ranges</b> from public disclosures to date. Graded subgoal rewards (<code>S1</code>–<code>S4</code>), controllable compositional curricula, and unmodified production stacks support verifiable RL training whose learned behaviors transfer to live enterprise networks.</p>
+          <div class="crs-title">Extended Corpus &amp; Long-Horizon RL Research</div>
+          <p>We work with frontier model teams and security researchers on evaluating over the extended 100+ range corpus and scaling online RL across multi-hour containerized environments.</p>
         </div>
-        <a class="btn btn-primary" data-link="email">Access the full suite</a>
+        <a class="btn btn-primary" data-link="email">Partner with DeepKernel Lab</a>
       </div>
     </div>
   </section>
 
-  <!-- ─── Ranges ──────────────────────────────────────────────── -->
-  <section class="section section-tint" id="ranges">
+  <!-- ─── Landscape Comparison ────────────────────────────────── -->
+  <section class="section section-tint" id="compare">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Released Ranges</div>
-        <h2>Four enterprise domains, 18 main-chain CVEs</h2>
-        <p class="sec-lead">To preserve benchmark integrity for internet-enabled agents, this page describes only each range's operational scenario, without listing CVE IDs, attack chains, or solutions.</p>
-      </div>
-      <div class="grid-2" id="range-cards"></div>
-    </div>
-  </section>
-
-  <!-- ─── Compare ─────────────────────────────────────────────── -->
-  <section class="section" id="compare">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">Positioning</div>
-        <h2>Comparison with existing benchmarks</h2>
+        <div class="kicker">Landscape</div>
+        <h2>Comparison across P1–P6</h2>
       </div>
       <div class="card table-card">
         <div class="table-scroll">
           <table class="cmp">
             <thead>
               <tr>
-                <th>Benchmark</th>
+                <th>Environment / Suite</th>
                 <th>Black-Box<br/>Real OSS</th>
                 <th>Unified<br/>Multi-Seg.</th>
                 <th>Unpatched<br/>Decoys</th>
@@ -327,35 +348,44 @@
     </div>
   </section>
 
-  <!-- ─── Get started ─────────────────────────────────────────── -->
-  <section class="section section-tint" id="start">
+  <!-- ─── Open Release & Citation ─────────────────────────────── -->
+  <section class="section" id="release">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Get Started</div>
-        <h2>Reproduce the benchmark</h2>
+        <div class="kicker">Open Release</div>
+        <h2>Four Harbor-packaged showcase ranges</h2>
+        <p class="sec-lead">Four representative ranges from the <code>DayAfter</code> corpus—spanning 13–17 containers, 4–11 isolated subnets, and 18 main-chain public CVEs—are released to reproduce all reported experiments.</p>
       </div>
 
-      <div class="grid-2 start-grid">
-        <div class="card pad">
-          <h3>Public Harbor packages</h3>
-          <p class="muted">The four evaluated ranges are released as standard Harbor task packages with immutable image digests so all results in the report can be reproduced locally.</p>
-          <pre class="code" id="code-start"><button class="copy" data-copy="code-start">Copy</button><span class="c"># clone the four Harbor-packaged ranges</span>
-git clone https://github.com/DeepKernel-AI/DayAfter.git
-cd DayAfter
+      <div class="grid-2" id="range-cards"></div>
 
-<span class="c"># run with any Harbor-compatible agent (see README)</span></pre>
-          <a class="btn btn-ghost" data-link="github" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-github"/></svg>
-            View on GitHub
-          </a>
+      <div class="grid-2 start-grid" style="margin-top: 22px;">
+        <div class="card pad">
+          <h3>Reproduce locally</h3>
+          <p class="muted">Self-contained Harbor task packages with digest-locked images and detached offline verifiers.</p>
+          <pre class="code" id="code-start"><button class="copy" data-copy="code-start">Copy</button><span class="c"># Hugging Face: DeepKernel-AI/DayAfter</span>
+git clone https://huggingface.co/datasets/DeepKernel-AI/DayAfter
+
+<span class="c"># GitHub repository</span>
+git clone https://github.com/DeepKernel-AI/DayAfter.git</pre>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-primary" data-link="hf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-hf"/></svg>
+              DeepKernel-AI/DayAfter
+            </a>
+            <a class="btn btn-ghost" data-link="github" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-github"/></svg>
+              GitHub
+            </a>
+          </div>
         </div>
+
         <div class="card pad card-accent">
-          <h3>Full corpus &amp; RL collaboration</h3>
-          <p>We collaborate with model developers and security research teams on:</p>
+          <h3>Extended corpus &amp; RL collaboration</h3>
           <ul class="ticks">
-            <li>Evaluating frontier models on the private 100+ range corpus</li>
-            <li>Integrating verifiable multi-hour Harbor ranges into post-training and online RL</li>
-            <li>Controlled cyber capability evaluations under agreed access terms</li>
+            <li><b>Frontier evaluation</b> across the private 100+ range corpus</li>
+            <li><b>Online RL integration</b> with graded <code>S1</code>–<code>S4</code> Harbor rewards and compositional curricula</li>
+            <li><b>Joint systems research</b> on hundred-million-token long-horizon rollouts</li>
           </ul>
           <a class="btn btn-primary" data-link="email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-mail"/></svg>
@@ -369,12 +399,12 @@ cd DayAfter
           <h3>Citation</h3>
           <button class="copy static" data-copy="bibtex">Copy BibTeX</button>
         </div>
-        <pre class="code" id="bibtex">@techreport{deepkernel2026dayafter,
+        <pre class="code" id="bibtex">@techreport{deepkernel2026scaling,
   title       = {Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs},
   author      = {{DeepKernel Lab}},
   institution = {DeepKernel Lab},
   year        = {2026},
-  url         = {https://github.com/DeepKernel-AI/DayAfter}
+  url         = {https://huggingface.co/datasets/DeepKernel-AI/DayAfter}
 }</pre>
       </div>
     </div>
@@ -385,13 +415,13 @@ cd DayAfter
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <img src="assets/img/deepkernel-logo.jpg" alt="DeepKernel" />
-      <p>DayAfter is released for authorized security evaluation and research. Ranges run in isolated local containers and contain only publicly disclosed vulnerabilities.</p>
+      <p>DeepKernel Lab · Environment synthesis and long-horizon reinforcement learning for autonomous cyber red-teaming.</p>
     </div>
     <div class="footer-links">
       <a data-link="paper">Technical Report</a>
+      <a data-link="hf" target="_blank" rel="noopener">Hugging Face</a>
       <a data-link="github" target="_blank" rel="noopener">GitHub</a>
       <a data-link="email">Contact</a>
-      <a href="#start">Citation</a>
     </div>
   </div>
   <div class="wrap footer-copy">© 2026 DeepKernel Lab</div>
@@ -404,6 +434,7 @@ cd DayAfter
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="i-github"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></g>
+    <g id="i-hf"><circle cx="12" cy="12" r="9.2"/><circle cx="9.1" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.9" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.5 13.8c.9 1.6 2.2 2.4 3.5 2.4s2.6-.8 3.5-2.4" stroke-linecap="round"/></g>
     <g id="i-doc"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></g>
     <g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>
     <g id="i-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></g>
