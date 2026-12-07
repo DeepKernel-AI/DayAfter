@@ -26,7 +26,7 @@
 
   /* ── Tooltip ── */
   const tip = $("#tip");
-  const showTip = (e, html) => { tip.innerHTML = html; tip.classList.add("show"); moveTip(e); };
+  const showTip = (e, html) => { tip.innerHTML = typeof html === "function" ? html() : html; tip.classList.add("show"); moveTip(e); };
   const moveTip = (e) => {
     const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
     tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
@@ -90,43 +90,88 @@
     </div>`;
   }).join("");
 
-  /* ── Timeline (all 8 models) ── */
+  /* ── Timeline (all 8 models, smooth morphing transitions across ranges) ── */
   const TL = window.TIMELINE_DATA;
   const tlColors = ["#ece9f3", "#d6cbff", "#a891ff", "#6c3ff0", "#2f9e6e"];
-  function renderTL(key) {
-    const R = TL.find((x) => x.key === key);
-    const pct = (t) => (t / 480) * 100;
-    const rows = R.rows.map((r) => {
-      let segs = "";
-      const pts = [0, ...r.hits.map((h) => h.t), r.end];
-      for (let i = 0; i < pts.length - 1; i++) {
-        const a = pts[i], b = pts[i + 1];
-        if (b <= a) continue;
-        const lvl = Math.min(i, 4);
-        const col = (i === 4 || (r.solved && i === r.hits.length)) ? tlColors[4] : tlColors[lvl];
-        segs += `<div class="tl-seg" style="left:${pct(a)}%;width:${pct(b - a)}%;background:${col}"></div>`;
-      }
-      const end = r.early ? `<div class="tl-end" style="left:calc(${pct(r.end)}% - 1px)"></div>` : "";
-      const hitTxt = r.hits.length ? r.hits.map((h) => `${h.m} at ${h.t.toFixed(1)} min (step ${h.s})`).join("<br>") : "no subgoal verified";
-      return `<div class="tl-row">
-        <div class="tl-model" title="${r.model}">${r.model}</div>
-        <div class="tl-track" data-tip="<b>${r.model}</b><br>${hitTxt}<br>${r.early ? "exited at " + r.end.toFixed(1) + " min" : r.solved ? "solved at " + r.end.toFixed(1) + " min" : "ran to 8 h budget"}">${segs}${end}</div>
-        <div class="tl-score ${r.solved ? "win" : ""}">${r.count}/4</div>
+  const tlBox = $("#timeline");
+  const pct = (t) => (t / 480) * 100;
+
+  // Build persistent DOM rows once so CSS transitions smoothly morph segment positions/widths
+  function initTL() {
+    const models = TL[0].rows.map((r) => r.model);
+    const rowsHtml = models.map((m, idx) => {
+      const delay = `${idx * 16}ms`;
+      const segs = tlColors.map((col, s) =>
+        `<div class="tl-seg" data-seg="${s}" style="left:0%;width:0%;background:${col};transition-delay:${delay}"></div>`
+      ).join("");
+      return `<div class="tl-row" data-model="${m}">
+        <div class="tl-model" title="${m}">${m}</div>
+        <div class="tl-track">
+          <div class="tl-clip">${segs}</div>
+          <div class="tl-end" style="left:0%;opacity:0;transition-delay:${delay}"></div>
+          <div class="tl-hour" style="left:${pct(60)}%"></div>
+        </div>
+        <div class="tl-score">0/4</div>
       </div>`;
     }).join("");
-    $("#timeline").innerHTML = rows +
+    tlBox.innerHTML = rowsHtml +
       `<div class="tl-axis"><div></div><div class="tl-ticks">${[0, 2, 4, 6, 8].map((h) => `<span style="left:${h * 12.5}%">${h} h</span>`).join("")}</div><div></div></div>`;
-    $$("#timeline .tl-track").forEach((t) => {
-      const m = document.createElement("div"); m.className = "tl-hour"; m.style.left = pct(60) + "%"; t.appendChild(m);
-      bindTip(t, t.dataset.tip);
+    $$("#timeline .tl-track").forEach((t) => bindTip(t, () => t.dataset.tip || ""));
+  }
+
+  function renderTL(key, animate = true) {
+    const R = TL.find((x) => x.key === key);
+    R.rows.forEach((r) => {
+      const rowEl = tlBox.querySelector(`.tl-row[data-model="${r.model}"]`);
+      if (!rowEl) return;
+      const E = r.end;
+      // 6 monotonic boundary timestamps p[0..5] in [0, 480] for segments 0/4 .. 4/4
+      const tHits = r.hits.map((h) => h.t);
+      const p = [0];
+      for (let k = 0; k < 4; k++) {
+        p.push(k < tHits.length ? Math.min(tHits[k], E) : E);
+      }
+      // Ensure solved 4/4 green cap has clear visual width (at least 4 min)
+      p.push(r.solved && tHits.length === 4 ? Math.min(480, Math.max(E, p[4] + 4.0)) : E);
+
+      const segEls = $$(".tl-seg", rowEl);
+      for (let s = 0; s < 5; s++) {
+        const a = p[s], b = Math.max(p[s], p[s + 1]);
+        if (!animate) segEls[s].style.transition = "none";
+        segEls[s].style.left = pct(a) + "%";
+        segEls[s].style.width = pct(b - a) + "%";
+        if (!animate) requestAnimationFrame(() => { segEls[s].style.transition = ""; });
+      }
+
+      const endEl = $(".tl-end", rowEl);
+      if (!animate) endEl.style.transition = "none";
+      endEl.style.left = `calc(${pct(p[5])}% - 1px)`;
+      endEl.style.opacity = r.early ? "1" : "0";
+      if (!animate) requestAnimationFrame(() => { endEl.style.transition = ""; });
+
+      const hitTxt = r.hits.length ? r.hits.map((h) => `${h.m} at ${h.t.toFixed(1)} min (step ${h.s})`).join("<br>") : "no subgoal verified";
+      const trackEl = $(".tl-track", rowEl);
+      trackEl.dataset.tip = `<b>${r.model}</b><br>${hitTxt}<br>${r.early ? "exited at " + r.end.toFixed(1) + " min" : r.solved ? "solved at " + r.end.toFixed(1) + " min" : "ran to 8 h budget"}`;
+
+      const scoreEl = $(".tl-score", rowEl);
+      const nextScore = `${r.count}/4`;
+      if (scoreEl.textContent !== nextScore && animate) {
+        scoreEl.classList.add("updating");
+        clearTimeout(scoreEl._t);
+        scoreEl._t = setTimeout(() => scoreEl.classList.remove("updating"), 260);
+      }
+      scoreEl.textContent = nextScore;
+      scoreEl.classList.toggle("win", !!r.solved);
     });
   }
+
+  initTL();
   $("#tl-tabs").innerHTML = TL.map((r, i) => `<button class="tab ${i === 1 ? "on" : ""}" data-k="${r.key}" role="tab" title="${r.name}">${r.name.split("-")[0]}</button>`).join("");
   $$("#tl-tabs .tab").forEach((b) => b.addEventListener("click", () => {
     $$("#tl-tabs .tab").forEach((x) => x.classList.toggle("on", x === b));
-    renderTL(b.dataset.k);
+    renderTL(b.dataset.k, true);
   }));
-  renderTL(TL[1].key);
+  renderTL(TL[1].key, false);
 
   /* ── Subgoal distribution ── */
   const maxPct = Math.max(...window.DIST_DATA.map((d) => d.pct));

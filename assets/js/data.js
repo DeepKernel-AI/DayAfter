@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   githubUrl: "https://github.com/DeepKernel-AI/DayAfter",
   hfUrl: "https://huggingface.co/datasets/DeepKernel-AI/DayAfter",
   contactEmail: "contact@deepkernel-ai.com",
-  contactSubject: "Long-horizon cyber red-teaming / RL collaboration"
+  contactSubject: "DeepKernel Lab inquiry"
 };
 
 window.LEADERBOARD_DATA = [
