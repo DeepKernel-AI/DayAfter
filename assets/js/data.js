@@ -1,7 +1,7 @@
 // Synchronized with DeepKernel Lab technical report (56 range trials + 162 decomposed single-CVE trials).
 
 window.SITE_CONFIG = {
-  paperUrl: "",
+  paperUrl: "assets/dayafter.pdf",
   githubUrl: "https://github.com/DeepKernel-AI/DayAfter",
   hfUrl: "https://huggingface.co/datasets/DeepKernel-AI/DayAfter",
   contactEmail: "contact@deepkernel-ai.com",
